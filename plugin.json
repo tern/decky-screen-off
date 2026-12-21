@@ -1,0 +1,10 @@
+{
+  "name": "Screen Off",
+  "author": "armada",
+  "flags": ["root"],
+  "api_version": 1,
+  "publish": {
+    "tags": ["utility", "display", "power"],
+    "description": "關閉螢幕背光，移動搖桿或按下按鍵時自動點亮。"
+  }
+}
