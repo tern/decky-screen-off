@@ -1,0 +1,22 @@
+name: Publish Screen Off v1.0.1
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-1.0.1.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'tern/decky-screen-off' && github.actor == 'tern'
+    runs-on: ubuntu-latest
+    steps:
+      - name: 發布 v1.0.1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.0.1 --repo tern/decky-screen-off \
+            --target 17ddf459ba0a7058674c3fd9fb19ffa8d76271e1 \
+            --title 'Screen Off v1.0.1' \
+            --notes '修正背光寫入權限不足導致螢幕切換失敗的問題。調整背光關閉順序，並將設定移至 Decky 外掛設定目錄。
+
+          下載下方的 Source code (zip) 並解壓縮，在解壓縮後的資料夾執行 `bash install.sh`。安裝需要 sudo 權限，並會重新啟動 Decky Loader。'
